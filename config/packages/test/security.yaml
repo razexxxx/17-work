@@ -1,0 +1,10 @@
+# config/packages/test/security.yaml
+# Этот файл переопределяет настройки безопасности для тестового окружения
+security:
+    password_hashers:
+        # Используем быстрое хеширование для тестов
+        App\Entity\Client:
+            algorithm: auto
+            cost: 4
+    # Не переопределяем access_control, providers, firewalls - пусть остаются как в основном файле
+    # если они не отличаются

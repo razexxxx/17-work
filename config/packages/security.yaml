@@ -1,0 +1,32 @@
+# config/packages/security.yaml
+security:
+    password_hashers:
+        App\Entity\Client: 'auto'
+
+    providers:
+        client_provider:
+            entity:
+                class: App\Entity\Client
+                property: phone
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: client_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                default_target_path: client_my_orders
+                username_parameter: login[phone]
+                password_parameter: login[password]
+            logout:
+                path: app_logout
+                target: app_home
+
+    access_control:
+        - { path: ^/client/my-orders, roles: ROLE_CLIENT }
+
+# Основной файл НЕ содержит блока when@test

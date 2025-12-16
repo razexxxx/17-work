@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Мои заказы{% endblock %}
+
+{% block body %}
+<h1>Мои заказы</h1>
+
+{% if orders is empty %}
+    <p>У вас пока нет заказов.</p>
+{% else %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Дата/Время</th>
+                <th>Блюда</th>
+                <th>Комментарий</th>
+                <th>Документ</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.updatedAt ? order.updatedAt|date('Y-m-d H:i:s') : 'N/A' }}</td>
+                <td>
+                    {% for dish in order.dishes %}
+                        {{ dish.name }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td>{{ order.comment|default('-') }}</td>
+                <td>
+                    {% if order.documentName %}
+                        <a href="{{ asset('/uploads/orders/' ~ order.documentName) }}" target="_blank">Скачать документ</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

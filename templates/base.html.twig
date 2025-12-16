@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Food App{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>...Your favicon image data here...</text></svg>">
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body>
+        <nav>
+            {% if app.user %}
+                <p>Здравствуйте, {{ app.user.name }}!</p>
+                <a href="{{ path('app_logout') }}">Выйти</a>
+                {% if is_granted('ROLE_CLIENT') %}
+                    <a href="{{ path('client_my_orders') }}">Мои заказы</a>
+                {% endif %}
+                <a href="{{ path('admin_clients') }}">Клиенты</a>
+                <a href="{{ path('admin_dishes') }}">Блюда</a>
+                <a href="{{ path('admin_orders') }}">Заказы</a>
+                <a href="{{ path('admin_export_orders_xlsx') }}">Экспорт заказов (Excel)</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Войти</a>
+            {% endif %}
+        </nav>
+
+        {% if app.flashes('success') %}
+            <div class="flash-success">
+                {% for flash in app.flashes('success') %}
+                    {{ flash }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block body %}{% endblock %}
+    </body>
+</html>

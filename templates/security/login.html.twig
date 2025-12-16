@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block body %}
+<h1>Вход</h1>
+
+{% if error %}
+    <div>{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+{% endif %}
+
+<form action="{{ path('app_login') }}" method="post">
+    <label for="phone">Телефон:</label>
+    <input type="text" id="phone" name="login[phone]" value="{{ last_username }}" required />
+
+    <label for="password">Пароль:</label>
+    <input type="password" id="password" name="login[password]" required />
+
+    <button type="submit">Войти</button>
+</form>
+{% endblock %}
